@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowLeft, KeyRound, Loader2, School } from 'lucide-react';
+import { ArrowLeft, KeyRound, Loader2, School, UserCheck } from 'lucide-react';
 import { getHomePathForRole, useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,6 +22,27 @@ const loginSchema = z.object({
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
+
+const DEMO_CREDENTIALS_BY_ROLE: Record<
+  Role,
+  { label: string; email: string; password: string }
+> = {
+  STUDENT: {
+    label: 'Login Demo Murid',
+    email: 'murid@smk.test',
+    password: 'MuridLms123!',
+  },
+  TEACHER: {
+    label: 'Login Demo Guru',
+    email: 'guru@smk.test',
+    password: 'GuruLms123!',
+  },
+  ADMIN: {
+    label: 'Login Demo Admin',
+    email: 'admin@smk.test',
+    password: 'AdminLms123!',
+  },
+};
 
 export function LoginPortalForm({
   expectedRole,
@@ -44,10 +65,21 @@ export function LoginPortalForm({
     register,
     handleSubmit,
     getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
   });
+
+  const demo = DEMO_CREDENTIALS_BY_ROLE[expectedRole];
+
+  function fillDemoCredentials() {
+    setServerError(null);
+    setResetMessage(null);
+    setResetMode(false);
+    setValue('email', demo.email, { shouldValidate: true, shouldDirty: true });
+    setValue('password', demo.password, { shouldValidate: true, shouldDirty: true });
+  }
 
   async function onSubmit(values: LoginValues) {
     setServerError(null);
@@ -251,6 +283,24 @@ export function LoginPortalForm({
                 </button>
               </div>
             </form>
+
+            {!resetMode ? (
+              <div className="mt-4 space-y-2 border-t border-outline-variant pt-4">
+                <p className="text-center text-xs text-text-secondary">
+                  Mode demo: isi email dan kata sandi secara otomatis
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={fillDemoCredentials}
+                  disabled={isSubmitting}
+                >
+                  <UserCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>{demo.label}</span>
+                </Button>
+              </div>
+            ) : null}
           </CardContent>
         </Card>
       </main>

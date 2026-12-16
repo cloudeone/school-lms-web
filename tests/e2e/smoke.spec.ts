@@ -19,10 +19,16 @@ test.describe('Public pages & portal navigation', () => {
     await expect(page.getByRole('heading', { name: /Masuk sebagai Murid/i })).toBeVisible();
   });
 
-  test('student login portal validates empty form submission', async ({ page }) => {
+  test('student login portal validates empty form submission and autofills demo credentials', async ({
+    page,
+  }) => {
     await page.goto('/login/murid');
     await page.getByRole('button', { name: /Masuk Portal/i }).click();
     await expect(page.getByText(/Masukkan alamat email sekolah yang valid/i)).toBeVisible();
+
+    await page.getByRole('button', { name: /Login Demo Murid/i }).click();
+    await expect(page.getByLabel('Email Sekolah')).toHaveValue('murid@smk.test');
+    await expect(page.getByLabel('Kata Sandi')).toHaveValue('MuridLms123!');
   });
 
   test('program kejuruan page loads cleanly', async ({ page }) => {

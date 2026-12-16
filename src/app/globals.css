@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #172554;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #DCE1FF;
+  --color-on-primary-container: #071747;
+  --color-secondary: #2563EB;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #DBE1FF;
+  --color-on-secondary-container: #00174B;
+  --color-accent: #6366F1;
+  --color-accent-container: #E1E0FF;
+  --color-on-accent-container: #1000A9;
+  --color-background: #F8FAFC;
+  --color-on-background: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-subtle: #F1F5F9;
+  --color-on-surface-subtle: #334155;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-outline: #CBD5E1;
+  --color-outline-variant: #E2E8F0;
+  --color-success: #12883E;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B36205;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-danger: #DC2626;
+  --color-danger-container: #FEE2E2;
+  --color-on-danger-container: #7F1D1D;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
